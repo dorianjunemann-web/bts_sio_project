@@ -1,0 +1,168 @@
+/* Palette sombre moderne & nuances riches */
+:root {
+	--bg-dark: #0b1120;         /* Bleu nuit profond */
+	--panel-bg: #111827;        /* Ardoise sombre */
+	--card-base: #1e293b;       /* Gris-bleu carte */
+	--text-main: #f1f5f9;       /* Blanc cassé doux */
+	--text-muted: #94a3b8;      /* Gris bleuté */
+	--border-subtle: rgba(255, 255, 255, 0.08);
+	--shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	min-height: 100vh;
+	padding: 45px 20px;
+	color: var(--text-main);
+	background-color: var(--bg-dark);
+	background-image:
+		radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.22), transparent 40%),
+		radial-gradient(circle at 85% 25%, rgba(20, 184, 166, 0.18), transparent 42%),
+		radial-gradient(circle at 75% 85%, rgba(236, 72, 153, 0.16), transparent 42%),
+		radial-gradient(circle at 20% 80%, rgba(245, 158, 11, 0.14), transparent 40%);
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+}
+
+/* Conteneur principal */
+.container {
+	width: 100%;
+	max-width: 940px;
+	background: rgba(17, 24, 39, 0.85);
+	backdrop-filter: blur(14px);
+	border-radius: 24px;
+	padding: 40px 34px;
+	box-shadow: var(--shadow);
+	border: 1px solid var(--border-subtle);
+}
+
+h1 {
+	text-align: center;
+	font-size: 2.2rem;
+	font-weight: 800;
+	margin-bottom: 10px;
+	letter-spacing: -0.5px;
+	background: linear-gradient(90deg, #818cf8, #2dd4bf, #f472b6);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.subtitle {
+	text-align: center;
+	color: var(--text-muted);
+	font-size: 0.98rem;
+	margin-bottom: 34px;
+}
+
+/* Grille des projets */
+.projets-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+	gap: 16px;
+}
+
+/* Cartes sombres avec accents colorés */
+.projets-grid a {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	text-decoration: none;
+	font-weight: 600;
+	padding: 18px 20px;
+	border-radius: 16px;
+	color: var(--text-main);
+	background: var(--card-base);
+	border: 1px solid var(--border-subtle);
+	border-left-width: 5px;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+	transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+/* 5 teintes riches et posées en alternance */
+.projets-grid a:nth-child(5n + 1) {
+	border-left-color: #6366f1; /* Indigo */
+}
+.projets-grid a:nth-child(5n + 1):hover {
+	background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), var(--card-base));
+	border-color: #6366f1;
+}
+
+.projets-grid a:nth-child(5n + 2) {
+	border-left-color: #14b8a6; /* Turquoise profond */
+}
+.projets-grid a:nth-child(5n + 2):hover {
+	background: linear-gradient(135deg, rgba(20, 184, 166, 0.22), var(--card-base));
+	border-color: #14b8a6;
+}
+
+.projets-grid a:nth-child(5n + 3) {
+	border-left-color: #ec4899; /* Magenta feutré */
+}
+.projets-grid a:nth-child(5n + 3):hover {
+	background: linear-gradient(135deg, rgba(236, 72, 153, 0.22), var(--card-base));
+	border-color: #ec4899;
+}
+
+.projets-grid a:nth-child(5n + 4) {
+	border-left-color: #f59e0b; /* Ambre doré */
+}
+.projets-grid a:nth-child(5n + 4):hover {
+	background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), var(--card-base));
+	border-color: #f59e0b;
+}
+
+.projets-grid a:nth-child(5n + 5) {
+	border-left-color: #8b5cf6; /* Violet améthyste */
+}
+.projets-grid a:nth-child(5n + 5):hover {
+	background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), var(--card-base));
+	border-color: #8b5cf6;
+}
+
+/* Icône à droite */
+.projets-grid a::after {
+	content: "→";
+	font-size: 1.1rem;
+	color: var(--text-muted);
+	transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.projets-grid a:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.projets-grid a:hover::after {
+	transform: translateX(4px);
+	color: #ffffff;
+}
+
+/* Badges discrets HTML / PDF */
+.tag {
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
+	padding: 3px 8px;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.07);
+	color: #cbd5e1;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	margin-left: auto;
+	margin-right: 12px;
+}
+
+.projets-grid a[href$=".pdf"] .tag {
+	background: rgba(244, 63, 94, 0.15);
+	color: #fda4af;
+	border-color: rgba(244, 63, 94, 0.3);
+}
